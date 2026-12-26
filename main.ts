@@ -9,6 +9,8 @@ const entry = "Whisk 250g flour, 2 tbsp sugar, 1 tbsp baking powder, half tsp sa
 if (entry.length < 1 || entry.length > MAX_ENTRY_CHARS || !entry.trim()) {
   throw new Error(`entry must be 1-${MAX_ENTRY_CHARS} characters, got ${entry.length}`);
 }
+if (/[\r\n]/.test(entry) || entry!==entry.trim() || !entry.endsWith(".") || entry.slice(0,-1).includes(".")) throw new Error("entry must be exactly one sentence on one line");
+for (const d of ["250g flour","300ml buttermilk","rest 10 minutes","bubbles pop","flip once"]) { if (!entry.includes(d)) throw new Error(`entry missing detail: ${d}`); }
 const output = process.env.ENTRY_OUTPUT ?? "/output/entry.txt";
 mkdirSync(dirname(output), { recursive: true });
 writeFileSync(output, entry, "utf8");
